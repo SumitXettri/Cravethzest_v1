@@ -119,35 +119,39 @@ export default function RecipeGenerator() {
   return (
     <div className="flex h-screen bg-gray-50 text-gray-800 font-sans">
       {/* LEFT SIDEBAR */}
-      <div className="w-60 bg-white border-r border-gray-200 flex flex-col">
+      <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+        {/* Logo / Title */}
         <div className="p-6 border-b">
-          <h2 className="text-2xl font-bold text-blue-700">Cravethezest</h2>
+          <h2 className="text-2xl font-extrabold text-blue-700 tracking-tight">
+            CraveTheZest
+          </h2>
         </div>
 
-        <div className="p-4">
+        {/* New Recipe Button */}
+        <div className="p-4 border-b">
           <button
             onClick={() => {
               setIngredients([""]);
               setRecipe(null);
             }}
-            className="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm"
+            className="w-full py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium shadow-sm"
           >
             + New Recipe
           </button>
         </div>
 
+        {/* History Section */}
         <div className="flex-1 p-4 overflow-y-auto text-sm">
-          <h3 className="font-bold mb-2">History</h3>
+          <h3 className="font-semibold mb-3 text-gray-700">History</h3>
           <ul className="space-y-1">
-            <li className="p-2 hover:bg-gray-100 rounded cursor-pointer">
-              🍝 Pasta
-            </li>
-            <li className="p-2 hover:bg-gray-100 rounded cursor-pointer">
-              🥗 Salad
-            </li>
-            <li className="p-2 hover:bg-gray-100 rounded cursor-pointer">
-              🍛 Curry
-            </li>
+            {["🍝 Pasta", "🥗 Salad", "🍛 Curry"].map((item, index) => (
+              <li
+                key={index}
+                className="p-2 rounded cursor-pointer hover:bg-gray-100 transition-colors"
+              >
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -211,17 +215,19 @@ export default function RecipeGenerator() {
       {/* RIGHT SIDEBAR - Recipe Output */}
       <div className="w-80 bg-white border-l border-gray-200 flex flex-col">
         {/* Top Nav */}
-        <div className="flex justify-end items-center gap-2 p-3 border-b bg-white">
-          <button className="text-gray-600 hover:text-gray-800">⚙️</button>
+        <div className="flex justify-end items-center gap-6 p-3 border-b bg-white">
+          <button className="text-gray-600 cursor-pointer hover:text-gray-800">
+            ⚙️
+          </button>
           <button
             onClick={() => setShowVoiceSettings((prev) => !prev)}
-            className="text-gray-600 hover:text-gray-800"
+            className="text-gray-600 cursor-pointer hover:text-gray-800"
             aria-label="Toggle voice settings"
           >
             ⋮
           </button>
-          <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
-            C
+          <div className="w-8 h-8 cursor-pointer bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+            P
           </div>
         </div>
 
@@ -262,9 +268,15 @@ export default function RecipeGenerator() {
                 </button>
               </div>
 
-              {/* Voice Settings Panel - Elegant Slide */}
-              {showVoiceSettings && (
-                <div className="bg-white/70 backdrop-blur-sm border border-blue-200 rounded-2xl p-5 shadow-lg animate-slide-down">
+              {/* Voice Settings Panel */}
+              <div
+                className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                  showVoiceSettings
+                    ? "max-h-[600px] opacity-100"
+                    : "max-h-0 opacity-0"
+                }`}
+              >
+                <div className="bg-white/70 backdrop-blur-sm border border-blue-200 rounded-2xl p-5 shadow-lg">
                   <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
                     🎙️ Voice Settings
                   </h3>
@@ -322,7 +334,7 @@ export default function RecipeGenerator() {
                     </div>
                   </div>
                 </div>
-              )}
+              </div>
 
               {/* Invisible placeholder for smooth collapse */}
               <div
@@ -368,59 +380,6 @@ export default function RecipeGenerator() {
           Cravethezest © 2025
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes slideDownFadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(-12px);
-            max-height: 0;
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-            max-height: 500px;
-          }
-        }
-
-        @keyframes slideUpFadeOut {
-          from {
-            opacity: 1;
-            transform: translateY(0);
-            max-height: 500px;
-          }
-          to {
-            opacity: 0;
-            transform: translateY(-12px);
-            max-height: 0;
-          }
-        }
-
-        .animate-slide-down {
-          animation: slideDownFadeIn 0.8s ease forwards;
-          overflow: hidden;
-          will-change: opacity, transform, max-height;
-        }
-
-        .animate-slide-up {
-          animation: slideUpFadeOut 0.8s ease forwards;
-          overflow: hidden;
-          will-change: opacity, transform, max-height;
-        }
-
-        /* Style for range sliders */
-        input[type="range"]::-webkit-slider-thumb {
-          @apply h-4 w-4 rounded-full shadow-md;
-          background: white;
-          border: 2px solid #3b82f6;
-          cursor: pointer;
-          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        input[type="range"]:active::-webkit-slider-thumb {
-          transform: scale(1.2);
-        }
-      `}</style>
     </div>
   );
 }
