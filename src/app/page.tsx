@@ -241,67 +241,102 @@ export default function RecipeGenerator() {
                   Adjust voice playback
                 </p>
               )}
-              {/* Voice Controls - Only show if toggled */}
+
+              {/* Voice Settings - Toggle with Smooth Animation */}
+              <div className="flex justify-center gap-4 mb-5">
+                <button
+                  onClick={handleSpeak}
+                  disabled={isSpeaking || !recipe}
+                  title="Listen to recipe"
+                  className="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 disabled:from-gray-400 disabled:to-gray-500 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 focus:outline-none"
+                >
+                  <span className="text-xl">{isSpeaking ? "⏸️" : "▶️"}</span>
+                </button>
+
+                <button
+                  onClick={handleStop}
+                  title="Stop"
+                  className="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                >
+                  <span className="text-xl">⏹️</span>
+                </button>
+              </div>
+
+              {/* Voice Settings Panel - Elegant Slide */}
               {showVoiceSettings && (
-                <div className="p-4 bg-blue-50 rounded-xl border space-y-3">
-                  <h3 className="font-bold text-gray-800">🗣️ Voice Settings</h3>
+                <div className="bg-white/70 backdrop-blur-sm border border-blue-200 rounded-2xl p-5 shadow-lg animate-slide-down">
+                  <h3 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                    🎙️ Voice Settings
+                  </h3>
 
-                  <div>
-                    <label>Speed: {rate.toFixed(1)}x</label>
-                    <input
-                      type="range"
-                      min="0.5"
-                      max="2"
-                      step="0.1"
-                      value={rate}
-                      onChange={(e) => setRate(parseFloat(e.target.value))}
-                      className="w-full accent-blue-600"
-                    />
-                  </div>
+                  <div className="space-y-5">
+                    {/* Speed */}
+                    <div>
+                      <div className="flex justify-between text-sm text-gray-700 mb-1">
+                        <span>Speed</span>
+                        <span>{rate.toFixed(1)}x</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0.5"
+                        max="2"
+                        step="0.1"
+                        value={rate}
+                        onChange={(e) => setRate(parseFloat(e.target.value))}
+                        className="w-full accent-blue-500 h-2 rounded-full"
+                      />
+                    </div>
 
-                  <div>
-                    <label>Pitch: {pitch.toFixed(1)}</label>
-                    <input
-                      type="range"
-                      min="0"
-                      max="2"
-                      step="0.1"
-                      value={pitch}
-                      onChange={(e) => setPitch(parseFloat(e.target.value))}
-                      className="w-full accent-purple-600"
-                    />
-                  </div>
+                    {/* Pitch */}
+                    <div>
+                      <div className="flex justify-between text-sm text-gray-700 mb-1">
+                        <span>Pitch</span>
+                        <span>{pitch.toFixed(1)}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="2"
+                        step="0.1"
+                        value={pitch}
+                        onChange={(e) => setPitch(parseFloat(e.target.value))}
+                        className="w-full accent-purple-500 h-2 rounded-full"
+                      />
+                    </div>
 
-                  <div>
-                    <label>Volume: {Math.round(volume * 100)}%</label>
-                    <input
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.1"
-                      value={volume}
-                      onChange={(e) => setVolume(parseFloat(e.target.value))}
-                      className="w-full accent-green-600"
-                    />
-                  </div>
-
-                  <div className="flex gap-2 mt-3">
-                    <button
-                      onClick={handleSpeak}
-                      disabled={isSpeaking}
-                      className="text-sm bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700"
-                    >
-                      🔊 Play
-                    </button>
-                    <button
-                      onClick={handleStop}
-                      className="text-sm bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700"
-                    >
-                      ⏹️ Stop
-                    </button>
+                    {/* Volume */}
+                    <div>
+                      <div className="flex justify-between text-sm text-gray-700 mb-1">
+                        <span>Volume</span>
+                        <span>{Math.round(volume * 100)}%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        value={volume}
+                        onChange={(e) => setVolume(parseFloat(e.target.value))}
+                        className="w-full accent-green-500 h-2 rounded-full"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
+
+              {/* Invisible placeholder for smooth collapse */}
+              <div
+                className={!showVoiceSettings ? "animate-slide-up" : ""}
+                style={
+                  !showVoiceSettings
+                    ? {
+                        maxHeight: 500,
+                        overflow: "hidden",
+                        padding: "0 1rem",
+                      }
+                    : {}
+                }
+              />
 
               {/* Ingredients */}
               <div>
@@ -333,6 +368,59 @@ export default function RecipeGenerator() {
           Cravethezest © 2025
         </div>
       </div>
+
+      <style jsx global>{`
+        @keyframes slideDownFadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-12px);
+            max-height: 0;
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 500px;
+          }
+        }
+
+        @keyframes slideUpFadeOut {
+          from {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 500px;
+          }
+          to {
+            opacity: 0;
+            transform: translateY(-12px);
+            max-height: 0;
+          }
+        }
+
+        .animate-slide-down {
+          animation: slideDownFadeIn 0.8s ease forwards;
+          overflow: hidden;
+          will-change: opacity, transform, max-height;
+        }
+
+        .animate-slide-up {
+          animation: slideUpFadeOut 0.8s ease forwards;
+          overflow: hidden;
+          will-change: opacity, transform, max-height;
+        }
+
+        /* Style for range sliders */
+        input[type="range"]::-webkit-slider-thumb {
+          @apply h-4 w-4 rounded-full shadow-md;
+          background: white;
+          border: 2px solid #3b82f6;
+          cursor: pointer;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="range"]:active::-webkit-slider-thumb {
+          transform: scale(1.2);
+        }
+      `}</style>
     </div>
   );
 }
